@@ -1,0 +1,32 @@
+package com.example.mobile_11_listas_lazy.repository
+
+import com.example.mobile_11_listas_lazy.model.Game
+
+val games = listOf<Game>(
+    Game(0, "Dokapon Kingdom", "Atlus", 2007),
+    Game(id = 1, title = "Resident Evil Village", studio = "Capcom", releaseYear = 2021),
+    Game(id = 2, title = "The Last of Us Part II", studio = "Naughty Dog", releaseYear = 2020),
+    Game(id = 3, title = "Uncharted 4: A Thief's End", studio = "Naughty Dog", releaseYear = 2016),
+    Game(id = 4, title = "Elden Ring", studio = "FromSoftware", releaseYear = 2022),
+    Game(id = 5, title = "Sekiro: Shadows Die Twice", studio = "FromSoftware", releaseYear = 2019),
+    Game(id = 6, title = "God of War Ragnarök", studio = "Santa Monica Studio", releaseYear = 2022),
+    Game(id = 7, title = "God of War", studio = "Santa Monica Studio", releaseYear = 2018),
+    Game(id = 8, title = "Marvel's Spider-Man 2", studio = "Insomniac Games", releaseYear = 2023),
+    Game(id = 9, title = "Marvel's Spider-Man", studio = "Insomniac Games", releaseYear = 2018),
+    Game(id = 10, title = "Resident Evil 4 Remake", studio = "Capcom", releaseYear = 2023),
+    Game(id = 11, title = "Hollow Knight Silksong", studio = "Team Cherry", releaseYear = 2025),
+    Game(id = 12, title = "Potionomics", studio = "Voracious Games", releaseYear = 2022),
+    Game(id = 13, title = "PEAK", studio = "Aggro Crab", releaseYear = 2025),
+
+
+    )
+
+fun getAllGames(): List<Game>{
+    return games
+}
+
+fun getGamesByStudio(studio: String) : List<Game>{
+    return getAllGames().filter { game ->
+        game.studio.startsWith(prefix =studio, ignoreCase = true)
+    }
+}
