@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
@@ -40,6 +43,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.mobile_11_listas_lazy.model.Game
+import com.example.mobile_11_listas_lazy.repository.games
 import com.example.mobile_11_listas_lazy.repository.getAllGames
 import com.example.mobile_11_listas_lazy.repository.getGamesByStudio
 import com.example.mobile_11_listas_lazy.ui.theme.MOBILE_11_ListasLazyTheme
@@ -64,7 +68,7 @@ fun GamesScreen(modifier: Modifier = Modifier) {
         mutableStateOf("")
     }
 
-    var gamesList by remember{
+    var gamesList by remember {
         mutableStateOf(getGamesByStudio(""))
     }
 
@@ -74,7 +78,7 @@ fun GamesScreen(modifier: Modifier = Modifier) {
     ) {
         Text(
             text = "Jogos bem legais",
-            fontSize =24.sp
+            fontSize = 24.sp
         )
 
         OutlinedTextField(
@@ -82,15 +86,15 @@ fun GamesScreen(modifier: Modifier = Modifier) {
             onValueChange = {
                 studio = it
                 gamesList = getGamesByStudio(studio)
-                            },
+            },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text( text = "Nome do estúdio")},
+            label = { Text(text = "Nome do estúdio") },
             trailingIcon = {
                 IconButton(
                     onClick = {
                         gamesList = getGamesByStudio(studio)
                     }
-                ){
+                ) {
                     Icon(
                         imageVector = Icons.Default.Search,
                         contentDescription = "Ícone de busca"
@@ -99,8 +103,8 @@ fun GamesScreen(modifier: Modifier = Modifier) {
             }
         )
 
-        LazyRow(){
-            items(gamesList){
+        LazyRow() {
+            items(gamesList) {
                 StudioCard(game = it)
             }
         }
@@ -123,23 +127,33 @@ fun GamesScreen(modifier: Modifier = Modifier) {
             items(gamesList){
                 GameCard(it)
             }
+
         }
 
-        //Tem também o LazyGrid, bacana para galerias
+//        //Tem também o LazyGrid, bacana para galerias
+//        LazyVerticalGrid(
+//            columns = GridCells.Adaptive(150.dp)
+//        ) {
+//            items(gamesList) {
+//                GameCard(it)
+//            }
+//        }
     }
 }
 
 @Composable
 fun GameCard(game: Game) {
     Card(modifier = Modifier.padding(bottom = 8.dp)) {
-        Row( modifier = Modifier.fillMaxWidth(),
+        Row(
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Column( modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp)
-                .weight(3f)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp)
+                    .weight(3f)
             ) {
                 Text(
                     text = game.title,
@@ -168,7 +182,7 @@ fun GameCard(game: Game) {
 }
 
 @Composable
-fun StudioCard(game:Game) {
+fun StudioCard(game: Game) {
     Card(
         modifier = Modifier
             .size(150.dp)
